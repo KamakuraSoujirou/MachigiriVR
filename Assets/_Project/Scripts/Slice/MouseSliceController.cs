@@ -14,6 +14,8 @@ public class MouseSliceController : MonoBehaviour
     [SerializeField] private Camera _camera;
     [Header("ドラッグ中の線（なくても動く）")]
     [SerializeField] private LineRenderer _dragLine;
+    [Header("破片の数を画面に出すため（なくても動く）")]
+    [SerializeField] private SliceFragmentCleaner _cleaner;
     [Header("斬撃が届く距離（m）")]
     [SerializeField] private float _maxDistance = 50f;
     [Header("これより短いドラッグは無視する（ピクセル）")]
@@ -141,6 +143,7 @@ public class MouseSliceController : MonoBehaviour
         _labelStyle ??= new GUIStyle(GUI.skin.label);
         _labelStyle.fontSize = fontSize;
         string text = $"左ドラッグ：斬る\nSpace：ランダムに斬る\nR：元に戻す\n直近の切断：{_lastCutCount}個　{_lastCutMilliseconds:F1} ms";
-        GUI.Label(new Rect(fontSize, fontSize * 0.5f, Screen.width, fontSize * 7f), text, _labelStyle);
+        if (_cleaner) text += $"\n破片：{_cleaner.FragmentCount}個";
+        GUI.Label(new Rect(fontSize, fontSize * 0.5f, Screen.width, fontSize * 8f), text, _labelStyle);
     }
 }
